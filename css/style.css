@@ -6483,3 +6483,164 @@ body:has(.services-detail) {
         height: 29px;
     }
 }
+
+
+
+/* ==========================================
+   WEXEN ABOUT PAGE - ACTUAL GRID CONFLICT FIX
+========================================== */
+
+@media (max-width: 768px) {
+
+    /* FIX ABOUT BOTTOM GRID */
+    .about-page .about-bottom {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto auto auto !important;
+        gap: 30px !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin-top: 35px !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        transform: none !important;
+    }
+
+    /* WHO WE ARE LABEL */
+    .about-page .about-intro-label {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        position: relative !important;
+        margin: 0 !important;
+    }
+
+    /* ABOUT DESCRIPTION */
+    .about-page .about-copy {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        position: relative !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        transform: none !important;
+    }
+
+    /* FEATURE CARDS */
+    .about-page .about-side-visual {
+        grid-column: 1 !important;
+        grid-row: 3 !important;
+        position: relative !important;
+        display: flex !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        transform: none !important;
+    }
+
+    .about-page .about-feature-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        gap: 18px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+    }
+
+    .about-page .about-feature-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 185px !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    /* ABOUT SECTION */
+    .about-page .about-section {
+        display: block !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 65px 6% 80px !important;
+        overflow: visible !important;
+    }
+
+    /* PURPOSE SECTION */
+    .about-page .about-purpose-section {
+        display: block !important;
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 65px 6% !important;
+        overflow: hidden !important;
+        clear: both !important;
+        transform: none !important;
+        z-index: 1 !important;
+    }
+
+    /* PURPOSE LABEL */
+    .about-page .about-purpose-section > .section-tag {
+        position: relative !important;
+        display: flex !important;
+        width: min(280px, 100%) !important;
+        min-height: 52px !important;
+        margin: 0 auto 30px !important;
+        padding: 12px !important;
+        font-size: 14px !important;
+        letter-spacing: 2px !important;
+    }
+
+    /* PURPOSE HEADING */
+    .about-page .about-purpose-section .center-heading {
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 25px auto !important;
+        padding: 20px 12px !important;
+        font-size: clamp(28px, 8vw, 36px) !important;
+        line-height: 1.2 !important;
+        text-align: center !important;
+        transform: none !important;
+    }
+
+    /* PURPOSE DESCRIPTION */
+    .about-page .about-purpose-section .section-intro {
+        position: relative !important;
+        top: 0 !important;
+        margin: 15px auto 35px !important;
+        font-size: 14px !important;
+        line-height: 1.75 !important;
+        text-align: center !important;
+    }
+
+    /* PURPOSE CARDS - STOP HORIZONTAL SCROLL */
+    .about-page .about-purpose-section .detail-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        gap: 20px !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        animation: none !important;
+        transform: none !important;
+        overflow: visible !important;
+    }
+
+    .about-page .about-purpose-section .detail-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 350px !important;
+        margin: 0 !important;
+        padding: 28px 18px !important;
+        transform: none !important;
+    }
+}
