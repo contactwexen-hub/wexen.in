@@ -49,6 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { threshold: 0.12 });
 
     revealElements.forEach(element => observer.observe(element));
+
   } else {
     revealElements.forEach(element => {
       element.classList.add("visible");
@@ -60,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const formStatus = document.getElementById("formStatus");
 
   if (contactForm) {
-    contactForm.addEventListener("submit", async event => {
+    contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
 
       if (!contactForm.checkValidity()) {
@@ -95,15 +96,12 @@ document.addEventListener("DOMContentLoaded", () => {
         "https://wa.me/917207893116?text=" +
         encodeURIComponent(whatsappMessage);
 
-      // Open WhatsApp tab during the form submission click
-      const whatsappWindow = window.open("about:blank", "_blank");
-
-      if (whatsappWindow) {
-        whatsappWindow.opener = null;
-      }
+      // Open WhatsApp immediately on submit click
+      window.open(whatsappURL, "_blank");
 
       if (formStatus) {
-        formStatus.textContent = "Sending your enquiry...";
+        formStatus.textContent =
+          "WhatsApp opened. Please press Send to submit your enquiry.";
         formStatus.style.color = "#35d6ff";
       }
 
@@ -139,28 +137,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const result = await response.json();
 
-        if (String(result.success) !== "true") {
+        if (!response.ok || String(result.success) !== "true") {
           throw new Error(result.message || "Email submission failed.");
-        }
-
-        if (whatsappWindow) {
-          whatsappWindow.location.href = whatsappURL;
         }
 
         if (formStatus) {
           formStatus.textContent =
-            "Email submitted successfully! WhatsApp is open too. Please press Send in WhatsApp.";
+            "Email submitted successfully! Please send your enquiry in WhatsApp too.";
           formStatus.style.color = "#35d6ff";
         }
 
       } catch (error) {
-        if (whatsappWindow) {
-          whatsappWindow.location.href = whatsappURL;
-        }
-
         if (formStatus) {
           formStatus.textContent =
-            "WhatsApp is open. Email could not be submitted. Please try again or contact us by email.";
+            "WhatsApp is open. Please send your enquiry there. Email submission failed.";
           formStatus.style.color = "#ffb454";
         }
 
@@ -175,23 +165,20 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-});
-
-
-
-/* SEAMLESS PORTFOLIO CARD DUPLICATION */
-
-document.querySelectorAll(".project-row").forEach((row) => {
+  // 5. SEAMLESS PORTFOLIO CARD DUPLICATION
+  document.querySelectorAll(".project-row").forEach((row) => {
     if (row.dataset.loopReady === "true") return;
 
     const originalCards = Array.from(row.children);
 
     originalCards.forEach((card) => {
-        const clone = card.cloneNode(true);
-        clone.classList.remove("reveal");
-        clone.setAttribute("aria-hidden", "true");
-        row.appendChild(clone);
+      const clone = card.cloneNode(true);
+      clone.classList.remove("reveal");
+      clone.setAttribute("aria-hidden", "true");
+      row.appendChild(clone);
     });
 
     row.dataset.loopReady = "true";
+  });
+
 });
