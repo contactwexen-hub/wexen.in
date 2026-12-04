@@ -1125,36 +1125,58 @@ animation: heroSpotlightBreath 14s ease-in-out infinite alternate;
 }
 
 
-/* CO-FOUNDERS - SPACING FIX */
+
+/* CO-FOUNDERS - FINAL SPACING FIX */
 
 .founder-list {
-    display: flex;
-    align-items: center;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 190px));
     justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
+    align-items: start;
+    gap: 18px;
     width: 100%;
 }
 
 .founder-card {
-    flex: 1 1 0;
+    width: 100%;
     min-width: 0;
-    max-width: 220px;
     text-align: center;
     box-sizing: border-box;
 }
 
+.founder-card img {
+    width: 105px;
+    height: 105px;
+    object-fit: cover;
+    border-radius: 18px;
+    margin-bottom: 15px;
+}
+
+.founder-card h4 {
+    color: #ffffff;
+    font-size: 13px;
+    margin: 0 0 10px;
+}
+
 .founder-card span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    display: block !important;
     width: 100%;
-    min-height: 42px;
-    padding: 8px 12px;
     box-sizing: border-box;
+    padding: 10px 8px;
+    text-align: center;
+    border: 2px solid #00d9ff;
     border-radius: 30px;
+    color: #ffffff;
     white-space: nowrap;
 }
+
+@media (max-width: 480px) {
+    .founder-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
 
 /* BOTTOM BAR */
 
