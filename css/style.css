@@ -6694,3 +6694,23 @@ body:has(.services-detail) {
         align-items: center !important;
     }
 }
+
+
+
+/* WEXEN CONTACT PAGE - MOBILE SPACING FIX */
+@media screen and (max-width: 600px) {
+
+    .site-header {
+        z-index: 1000;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .section {
+        padding-top: 35px;
+        padding-bottom: 50px;
+    }
+
+}
